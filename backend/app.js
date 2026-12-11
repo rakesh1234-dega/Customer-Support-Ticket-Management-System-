@@ -1,7 +1,10 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const mongoose = require('mongoose');
 const { corsOptions } = require('./config/cors');
+const { connectDB } = require('./config/db');
+const { env, validateEnv } = require('./config/env');
 const { errorHandler, notFoundHandler } = require('./middleware/errorMiddleware');
 const authRoutes = require('./routes/authRoutes');
 const ticketRoutes = require('./routes/ticketRoutes');
@@ -13,6 +16,7 @@ const settingsRoutes = require('./routes/settingsRoutes');
 
 const app = express();
 
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '1mb' }));
@@ -24,6 +28,18 @@ app.get('/api/health', (_req, res) => {
     message: 'Customer Support Ticket Management API is healthy.',
     timestamp: new Date().toISOString(),
   });
+});
+
+app.use(async (_req, _res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      validateEnv();
+      await connectDB(env.MONGODB_URI);
+    }
+    return next();
+  } catch (err) {
+    return next(err);
+  }
 });
 
 app.use('/api/auth', authRoutes);
