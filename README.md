@@ -8,14 +8,15 @@
 
 1. [Demo Accounts & Login Credentials](#demo-accounts--login-credentials)
 2. [How the Application Works & Role Architecture](#how-the-application-works--role-architecture)
-3. [Technology Stack & Architectural Rationale](#technology-stack--architectural-rationale)
-4. [Ticket Lifecycle & Security Highlights](#ticket-lifecycle--security-highlights)
-5. [Project Structure](#project-structure)
-6. [Database Schemas](#database-schemas)
-7. [REST API Reference](#rest-api-reference)
-8. [Installation & Local Setup](#installation--local-setup)
-9. [Running Tests & Production Build](#running-tests--production-build)
-10. [Screenshots](#screenshots)
+3. [AI Development Experience - Code0](#ai-development-experience--code0)
+4. [Technology Stack & Architectural Rationale](#technology-stack--architectural-rationale)
+5. [Ticket Lifecycle & Security Highlights](#ticket-lifecycle--security-highlights)
+6. [Project Structure](#project-structure)
+7. [Database Schemas](#database-schemas)
+8. [REST API Reference](#rest-api-reference)
+9. [Installation & Local Setup](#installation--local-setup)
+10. [Running Tests & Production Build](#running-tests--production-build)
+11. [Screenshots](#screenshots)
 
 ---
 
@@ -62,7 +63,70 @@ SupportDesk separates workflows cleanly across **three dedicated role portals**,
 * **Full User Control & Profile (`/admin/users`, `/admin/profile`)**: Create employees, edit user profiles/emails/roles, toggle active status, reset passwords, and soft-delete/restore accounts (protected against deleting or demoting oneself or the last active admin).
 
 ---
+## AI Development Experience - Code0
 
+Code0 was intended to support the development process through architecture review, test planning, debugging, frontend build verification, and documentation.
+
+### 1. Project Scaffold & Architecture Design
+
+**What:**  
+Designed a MERN stack architecture with separate frontend and backend layers.
+
+**Code0 Assistance:**  
+Used Code0 to review the application structure, layered architecture, authentication approach, and ticket lifecycle.
+
+**Independent Verification:**  
+Reviewed the folder structure, API routes, middleware, controllers, services, and database models.
+
+### 2. Workflow Test Suite
+
+**What:**  
+Implemented `backend/tests/workflow.test.js` using Node.js test runner, Supertest, and MongoDB Memory Server.
+
+**Code0 Assistance:**  
+Used Code0 to review the workflow test structure and identify important service methods requiring coverage.
+
+**Independent Verification:**  
+Verified the registration, ticket creation, assignment, employee workflow, resolution, and closure processes.
+
+### 3. Branch Coverage & Edge Case Testing
+
+**What:**  
+Implemented `backend/tests/workflow-branches.test.js` to cover authorization rules, status transitions, assignments, comments, filtering, pagination, and dashboard functionality.
+
+**Code0 Assistance:**  
+Used Code0 to review missing edge cases and suggest additional test scenarios.
+
+**Independent Verification:**  
+Executed the backend test suite and checked the test results.
+
+### 4. Frontend Build Verification
+
+**What:**  
+Used Vite to build the React frontend.
+
+**Code0 Assistance:**  
+Reviewed frontend build configuration and potential integration issues.
+
+**Independent Verification:**  
+Executed `npm --prefix frontend run build` and checked the build output.
+
+### 5. Documentation & Knowledge Transfer
+
+**What:**  
+Prepared project documentation covering architecture, features, installation, API workflows, and testing.
+
+**Code0 Assistance:**  
+Reviewed documentation structure and technical explanations.
+
+**Independent Verification:**  
+Cross-checked documentation against the actual project files and implementation.
+
+### Independent Development & Verification
+
+All implementation details, suggested changes, and test results should be reviewed and verified against the actual project before submission.
+
+---
 ## Technology Stack & Architectural Rationale
 
 Every technology in SupportDesk was chosen for maintainability, clean separation of concerns, security, and cloud-readiness:
