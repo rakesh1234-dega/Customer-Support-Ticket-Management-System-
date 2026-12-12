@@ -2,6 +2,8 @@
 
 **SupportDesk** is a full-stack, role-based **Customer Support Ticket Management System** built with the **MERN stack** (**MongoDB, Express.js, React 18, Node.js**). It streamlines end-to-end customer issue tracking—from ticket intake and administrator triage to employee investigation, SLA deadline monitoring, GridFS file attachments, soft-delete audit retention, and live role-scoped in-app notifications.
 
+**Live Demo:** [https://customer-support-ticket-system-ecru.vercel.app/](https://customer-support-ticket-system-ecru.vercel.app/)
+
 ---
 
 ## Table of Contents
