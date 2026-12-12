@@ -10,7 +10,7 @@
 
 1. [Demo Accounts & Login Credentials](#demo-accounts--login-credentials)
 2. [How the Application Works & Role Architecture](#how-the-application-works--role-architecture)
-3. -[AI Development Experience - Code0](#ai-development-experience-code0)
+3. [AI Development Experience - Code0](#ai-development-experience---code0)
 4. [Technology Stack & Architectural Rationale](#technology-stack--architectural-rationale)
 5. [Ticket Lifecycle & Security Highlights](#ticket-lifecycle--security-highlights)
 6. [Project Structure](#project-structure)
